@@ -1,8 +1,10 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 572,
- "unklar": 112,
+ "geprueft": 580,
+ "unklar": 122,
  "tot": [],
- "verdacht": [],
- "stand": "2026-11-26"
+ "verdacht": [
+  "https://www.geberit.at/_assets/local-media/unterlagen/bas/geberit-die-idealen-einbauhoehen.pdf"
+ ],
+ "stand": "2026-11-30"
 }
