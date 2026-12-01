@@ -1,10 +1,17 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 580,
- "unklar": 122,
- "tot": [],
- "verdacht": [
-  "https://www.geberit.at/_assets/local-media/unterlagen/bas/geberit-die-idealen-einbauhoehen.pdf"
+ "geprueft": 587,
+ "unklar": 123,
+ "tot": [
+  {
+   "url": "https://www.geberit.at/_assets/local-media/unterlagen/bas/geberit-die-idealen-einbauhoehen.pdf",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/bad.html"
+   ],
+   "seit": "2026-12-01"
+  }
  ],
- "stand": "2026-11-30"
+ "verdacht": [],
+ "stand": "2026-12-01"
 }
