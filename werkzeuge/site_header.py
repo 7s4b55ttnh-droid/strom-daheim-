@@ -58,11 +58,11 @@ GRID = [('/#rechner-sektion', '☀️', 'Lohnt sich ein Balkonkraftwerk?', 'Rech
         ('/nachtspeicher.html', '🧱', 'Nachtspeicherheizung', 'Kosten-Rechner, Tarif, Tausch', 'nachtspeicher'),
         ('/smarthome.html', '🏠', 'Smarthome für Einsteiger', 'Systeme, Geräte, Modelle', 'smarthome'),
         ('/multimedia.html', '📺', 'Multimedia zu Hause', 'Fernseher, Soundbar, Streaming', 'multimedia'),
+        ('/stromrechnung.html', '🧾', 'Stromrechnung prüfen', 'Nachrechnen, Fristen, Widerspruch', 'stromrechnung'),
         ('/strompreise-2027.html', '📆', 'Strompreise 2027', 'Erhöhung zum 1. Januar, Fristen, Rechner', 'strompreise-2027'),
         ('/stromsteuer-2027.html', '🧾', 'Stromsteuer 2027', 'Senkung auf 0,1 Cent, Ersparnis-Rechner', 'stromsteuer-2027'),
         ('/lexikon.html', '📖', 'Lexikon', 'Strom-Begriffe einfach erklärt', 'lexikon'),
         ('/weihnachten-strom.html', '🎁', 'Stromkosten an Weihnachten', 'Feiertags-Rechner, Spartipps', 'weihnachten-strom'),
-        ('/black-friday.html', '🏷️', 'Black Friday 2026', 'Echte Angebote erkennen', 'black-friday'),
         ('/#ratgeber', '📋', 'Anmelden, Mieten, Tarif', 'Kurz erklärt', None)]
 CUR = ' aria-current="page"'
 

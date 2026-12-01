@@ -119,16 +119,6 @@ window.__MOTION={reveal:'.card,.item,.hub a,.rows a,ol.steps>li,.tbl,.note,.res>
   });
 })();
 
-/* Black-Friday-Leiste: erscheint bis Cyber Monday (30.11.2026), danach automatisch weg. Kann geschlossen werden. */
-(()=>{try{if(Date.now()>=Date.parse('2026-12-01T00:00:00+01:00')||/black-friday/.test(location.pathname)||localStorage.getItem('bf26')==='x')return}catch(e){}
-const h=document.getElementById('sh');if(!h)return;
-const n=Date.now(),bf=Date.parse('2026-11-27T00:00:00+01:00'),d=Math.ceil((bf-n)/864e5);
-const t=d>1?'Black Friday in '+d+' Tagen':d===1?'Morgen ist Black Friday':n<Date.parse('2026-11-28T00:00:00+01:00')?'Heute ist Black Friday':'Black Week bis Cyber Monday';
-const b=document.createElement('div');b.className='bfbar';
-b.innerHTML='<a href="/black-friday.html"><b>'+t+'</b><span class="bfx"> · echte Angebote erkennen</span> <span aria-hidden="true">→</span></a><button type="button" aria-label="Black-Friday-Hinweis schließen">✕</button>';
-b.querySelector('button').addEventListener('click',()=>{b.remove();try{localStorage.setItem('bf26','x')}catch(e){}});
-h.appendChild(b);document.documentElement.classList.add('bf-on');b.querySelector('button').addEventListener('click',()=>document.documentElement.classList.remove('bf-on'))})();
-
 /* Menü: Themenlisten sind auf breiten Bildschirmen immer offen, auf dem Handy aufklappbar (offen ist das Thema der aktuellen Seite) */
 (()=>{const D=[...document.querySelectorAll('#sh-sheet .sh-d')];if(!D.length)return;const mq=matchMedia('(min-width:861px)');
 const set=()=>D.forEach(d=>{if(mq.matches){d.open=true;d.querySelector('summary').tabIndex=-1}else{d.querySelector('summary').tabIndex=0;if(!d.querySelector('[aria-current]')&&d.__auto!==0)d.open=false}});
