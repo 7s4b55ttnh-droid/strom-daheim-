@@ -264,7 +264,39 @@ def run():
         print('suche.json', len(idx), 'Einträge')
 
 
+NEU_TAGE = 14
+def neu_etiketten(erst, heute=None):
+    """'Neu'-Etikett in der Ratgeber-Galerie der Startseite (Design-Agent 02.12.2026): Kacheln von Seiten, deren erster
+    Tag (erstdatum.json) höchstens NEU_TAGE zurückliegt, bekommen <em class="new">Neu</em>, ältere verlieren es.
+    Seiten ohne Datum bleiben unverändert. Neue Kacheln dürfen das Etikett weiter von Hand tragen."""
+    heute = heute or datetime.date.today()
+    f = ROOT / 'index.html'
+    s = f.read_text(encoding='utf-8')
+    an = ab = 0
+    def eins(m):
+        nonlocal an, ab
+        a = m.group(0)
+        name = m.group(1)
+        day = erst.get(name)
+        if not day:
+            return a
+        neu = (heute - datetime.date.fromisoformat(day)).days <= NEU_TAGE
+        hat = '<em class="new">Neu</em>' in a
+        if neu and not hat:
+            an += 1
+            return re.sub(r'</b>', ' <em class="new">Neu</em></b>', a, count=1)
+        if hat and not neu:
+            ab += 1
+            return a.replace(' <em class="new">Neu</em>', '').replace('<em class="new">Neu</em>', '')
+        return a
+    s2 = re.sub(r'<a class="wide" href="/([\w-]+\.html)" data-k="[^"]*">.*?</a>', eins, s, flags=re.S)
+    if s2 != s:
+        f.write_text(s2, encoding='utf-8')
+    print('Neu-Etiketten: %d ergänzt, %d entfernt' % (an, ab))
+
+
 if __name__ == '__main__':
     run()
+    neu_etiketten(json.loads(ERST.read_text(encoding='utf-8')))
     import frag_index   # frag.json: geprüfte Fragen und Antworten aller Seiten für frag.js (Suche und „Noch eine Frage?“)
     frag_index.main(str(ROOT), ('stromkosten', 'lexikon'))

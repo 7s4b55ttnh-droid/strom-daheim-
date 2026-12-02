@@ -409,3 +409,26 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.
 
 /* Klicks auf Awin-Partnerlinks zählen (GoatCounter, ohne Cookies), wie bei den Amazon-Links im Seitenkopf. */
 document.addEventListener('click',function(ev){var w=ev.target.closest&&ev.target.closest('a[href*="awin1.com"]');if(!w||location.hostname!=='strom-daheim.de')return;var e=encodeURIComponent,u='https://stromdaheim.goatcounter.com/count?p='+e('awin: '+w.textContent.trim().slice(0,60))+'&t='+e('Klick von '+location.pathname)+'&e=true&rnd='+Math.random().toString(36).slice(2);if(navigator.sendBeacon){try{if(navigator.sendBeacon(u))return}catch(x){}}new Image().src=u},true);
+
+/* Spannen-Balken (Design-Agent 02.12.2026): Karten .card.opt in einem Raster mit data-bars bekommen unter der Zahl (.kw)
+   einen Balken im Verhältnis zum größten Wert. Spannen wie '290–340 kWh' zeigen den sicheren Teil voll und den Rest
+   schraffiert. Nur wenn alle Karten dieselbe Einheit haben; rein optisch (aria-hidden), die Zahlen stehen darüber. */
+(function(){
+  var d=document,gs=[].slice.call(d.querySelectorAll('[data-bars]'));if(!gs.length)return;
+  function num(s){var v=parseFloat(s.replace(/\./g,'').replace(',','.'));return isNaN(v)?null:v}
+  function parse(t){t=String(t||'').replace(/[  ]/g,' ').trim();
+    var m=t.match(/^(?:bis|ca\.|≈)?\s*([\d.]+(?:,\d+)?)(?:\s*[–-]\s*([\d.]+(?:,\d+)?))?\s*(.+)$/);if(!m)return null;
+    var a=num(m[1]),b=m[2]?num(m[2]):a;if(a==null||b==null)return null;return {lo:Math.min(a,b),hi:Math.max(a,b),u:m[3].trim()}}
+  gs.forEach(function(g){
+    var cs=[].slice.call(g.querySelectorAll('.card.opt')).filter(function(c){return c.querySelector('.kw')});if(cs.length<2)return;
+    var vs=cs.map(function(c){return parse(c.querySelector('.kw').textContent)});
+    if(vs.some(function(v){return !v||v.u!==vs[0].u}))return;
+    var mx=Math.max.apply(null,vs.map(function(v){return v.hi}));if(!(mx>0))return;
+    cs.forEach(function(c,i){var v=vs[i],s=d.createElement('span');s.className='rb';s.setAttribute('aria-hidden','true');
+      s.innerHTML='<i class="rb-f"></i><i class="rb-r"></i>';
+      s.style.setProperty('--lo',(v.lo/mx*100).toFixed(1)+'%');s.style.setProperty('--hi',(v.hi/mx*100).toFixed(1)+'%');
+      var at=c.querySelector('.sub')||c.querySelector('.kw');at.parentNode.insertBefore(s,at.nextSibling)});
+    g.classList.add('rb-g');
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){g.classList.add('rb-on')},250)}},{threshold:.35});io.observe(g)}else g.classList.add('rb-on');
+  });
+})();

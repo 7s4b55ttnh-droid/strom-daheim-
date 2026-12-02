@@ -366,3 +366,12 @@ main ol.steps>li .who+h3{margin-top:0}
 @keyframes hpar{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,26%,0)}}
 @keyframes hwrap{from{transform:none;opacity:1}to{transform:translate3d(0,-12%,0);opacity:.2}}
 }}
+/* Spannen-Balken (Design-Agent 02.12.2026), Skript in site.js: [data-bars] .card.opt bekommt unter der Zahl einen Balken. */
+.rb{position:relative;display:block;height:10px;margin:14px 0 4px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.rb i{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rb .rb-r{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sun) 70%,transparent) 0 3px,color-mix(in srgb,var(--sun) 28%,transparent) 3px 6px)}
+.rb .rb-f{background:var(--sun);z-index:1;transition-delay:.05s}
+.rb-on .rb .rb-f{width:var(--lo)}.rb-on .rb .rb-r{width:var(--hi)}
+.rb-g .card.opt:nth-child(2) .rb i{transition-delay:.12s}.rb-g .card.opt:nth-child(3) .rb i{transition-delay:.24s}.rb-g .card.opt:nth-child(4) .rb i{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){.rb i{transition:none!important}}
+@media print{.rb i{transition:none}.rb .rb-f{width:var(--lo)}.rb .rb-r{width:var(--hi)}}
