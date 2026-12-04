@@ -1,8 +1,17 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 591,
- "unklar": 111,
+ "geprueft": 592,
+ "unklar": 116,
  "tot": [],
- "verdacht": [],
- "stand": "2026-12-03"
+ "verdacht": [
+  "https://www.obi.at/magazin/garten/gartengestaltung/teakholz-pflegen",
+  "https://www.obi.at/magazin/wohnen/dekoration/weihnachtsbaum/weihnachtsbaum-aufstellen-und-versorgen",
+  "https://www.obi.at/magazin/wohnen/innengestaltung/raumgestaltung/kleine-raeume-einrichten",
+  "https://www.obi.at/magazin/wohnen/innengestaltung/raumgestaltung/stil-japandi",
+  "https://www.obi.at/magazin/wohnen/innengestaltung/wandgestaltung/farbberater",
+  "https://www.obi.de/magazin/bauen/baustoffe/holzqualitaet",
+  "https://www.obi.de/magazin/wohnen/dekoration/weihnachtsdeko/fensterbilder-weihnachten",
+  "https://www.obi.de/magazin/wohnen/innengestaltung/raumgestaltung/schreibtisch-im-wohnzimmer"
+ ],
+ "stand": "2026-12-04"
 }
