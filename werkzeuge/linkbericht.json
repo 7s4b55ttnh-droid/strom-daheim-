@@ -1,17 +1,76 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 592,
- "unklar": 116,
- "tot": [],
- "verdacht": [
-  "https://www.obi.at/magazin/garten/gartengestaltung/teakholz-pflegen",
-  "https://www.obi.at/magazin/wohnen/dekoration/weihnachtsbaum/weihnachtsbaum-aufstellen-und-versorgen",
-  "https://www.obi.at/magazin/wohnen/innengestaltung/raumgestaltung/kleine-raeume-einrichten",
-  "https://www.obi.at/magazin/wohnen/innengestaltung/raumgestaltung/stil-japandi",
-  "https://www.obi.at/magazin/wohnen/innengestaltung/wandgestaltung/farbberater",
-  "https://www.obi.de/magazin/bauen/baustoffe/holzqualitaet",
-  "https://www.obi.de/magazin/wohnen/dekoration/weihnachtsdeko/fensterbilder-weihnachten",
-  "https://www.obi.de/magazin/wohnen/innengestaltung/raumgestaltung/schreibtisch-im-wohnzimmer"
+ "geprueft": 602,
+ "unklar": 120,
+ "tot": [
+  {
+   "url": "https://www.obi.at/magazin/garten/gartengestaltung/teakholz-pflegen",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/vintage.html"
+   ],
+   "seit": "2026-12-05"
+  },
+  {
+   "url": "https://www.obi.at/magazin/wohnen/dekoration/weihnachtsbaum/weihnachtsbaum-aufstellen-und-versorgen",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/weihnachtsbaum.html"
+   ],
+   "seit": "2026-12-05"
+  },
+  {
+   "url": "https://www.obi.at/magazin/wohnen/innengestaltung/raumgestaltung/kleine-raeume-einrichten",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/kleine-raeume.html"
+   ],
+   "seit": "2026-12-05"
+  },
+  {
+   "url": "https://www.obi.at/magazin/wohnen/innengestaltung/raumgestaltung/stil-japandi",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/stile.html",
+    "stil-daheim.de/japandi.html"
+   ],
+   "seit": "2026-12-05"
+  },
+  {
+   "url": "https://www.obi.at/magazin/wohnen/innengestaltung/wandgestaltung/farbberater",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/farben.html"
+   ],
+   "seit": "2026-12-05"
+  },
+  {
+   "url": "https://www.obi.de/magazin/bauen/baustoffe/holzqualitaet",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/vintage.html"
+   ],
+   "seit": "2026-12-05"
+  },
+  {
+   "url": "https://www.obi.de/magazin/wohnen/dekoration/weihnachtsdeko/fensterbilder-weihnachten",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/fensterdeko.html"
+   ],
+   "seit": "2026-12-05"
+  },
+  {
+   "url": "https://www.obi.de/magazin/wohnen/innengestaltung/raumgestaltung/schreibtisch-im-wohnzimmer",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "stil-daheim.de/arbeitsecke.html"
+   ],
+   "seit": "2026-12-05"
+  }
  ],
- "stand": "2026-12-04"
+ "verdacht": [
+  "https://www.awin1.com/cread.php?awinmid=13686&awinaffid=3156925&ued=https%3A%2F%2Fwww.tink.de%2Fp%2Fsonos-ray"
+ ],
+ "stand": "2026-12-05"
 }
