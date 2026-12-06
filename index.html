@@ -296,7 +296,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
 <div class="scene" id="s4"><div class="pin">
   <picture><source type="image/webp" srcset="assets/ev-m.webp 960w, assets/ev.webp 1920w" sizes="100vw"><img src="assets/ev.jpg" srcset="assets/ev-m.jpg 960w, assets/ev.jpg 1920w" sizes="100vw" alt="Elektroauto in einer Einfahrt zur blauen Stunde, an einer Wallbox neben der Haustür angeschlossen, Solarmodule auf dem Dach" loading="lazy"></picture>
   <div class="cap top" data-from="0.05" data-to="0.5"><span class="eyebrow">E-Auto</span><h2>Was eine Ladung<br>wirklich kostet.</h2><p>Zuhause, unterwegs, mit Sonne: die Rechnung pro 100 Kilometer, ehrlich und ohne Marketing.</p><a class="scbtn" href="/e-auto.html">Ladekosten berechnen</a></div>
-  <div class="cap bot" data-from="0.55" data-to="1"><div class="stats"><div><b>40,54 ct</b><i class="sbar" aria-hidden="true" style="--w:1"><i></i></i><span>pro kWh in der Grundversorgung (15.11.2026)</span></div><div><b>33,48 ct</b><i class="sbar" aria-hidden="true" style="--w:.8258"><i></i></i><span>pro kWh im günstigsten Tarif</span></div><div><b>≈ 250 €</b><i class="sbar sv" aria-hidden="true" style="--w:.1742"><i></i></i><span>Unterschied im Jahr bei 3.500 kWh</span></div></div></div>
+  <div class="cap bot" data-from="0.55" data-to="1"><div class="stats"><div><b>41,32 ct</b><i class="sbar" aria-hidden="true" style="--w:1"><i></i></i><span>pro kWh in der Grundversorgung (05.12.2026)</span></div><div><b>33,10 ct</b><i class="sbar" aria-hidden="true" style="--w:.8011"><i></i></i><span>pro kWh im günstigsten Tarif</span></div><div><b>≈ 290 €</b><i class="sbar sv" aria-hidden="true" style="--w:.1989"><i></i></i><span>Unterschied im Jahr bei 3.500 kWh</span></div></div></div>
 </div></div>
 
 <div class="scene" id="s5"><div class="pin">
@@ -375,7 +375,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
 <div class="ctlwrap">
   <div class="card">
     <div id="ctl"></div>
-    <p class="upd" style="margin-top:18px">Orientierung für den Strompreis: Am 15.11.2026 lag die Grundversorgung im Schnitt bei 40,54 ct/kWh, der günstigste Tarif bei 33,48 ct/kWh (3.500 kWh/Jahr, stromauskunft.de).</p>
+    <p class="upd" style="margin-top:18px">Orientierung für den Strompreis: Am 05.12.2026 lag die Grundversorgung im Schnitt bei 41,32 ct/kWh, der günstigste Tarif bei 33,10 ct/kWh (3.500 kWh/Jahr, stromauskunft.de).</p>
   </div>
   <div style="display:grid;gap:12px"><div class="verdict"><span class="eyebrow">Dein Ergebnis</span><p id="verdict" aria-live="polite"></p><div class="acts"><button class="abtn" type="button" data-share="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Ergebnis teilen</button></div></div><div class="kp">
     <div><b id="k1"></b><span>Ersparnis im ersten Jahr</span></div>
@@ -451,7 +451,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
 <p>Kündige das Vorhaben schriftlich an, nenne den Paragrafen, beschreibe Gerät und Befestigung und setze eine Frist für die Antwort. Montiere erst nach der Erlaubnis.</p>
 </div></details>
 <details><summary>Stromtarif wechseln: Darauf kommt es an</summary><div>
-<p>Am 15. November 2026 kostete Strom in der Grundversorgung im Schnitt 40,54 ct/kWh, im günstigsten Tarif 33,48 ct/kWh (3.500 kWh/Jahr, stromauskunft.de). Bei 3.500 kWh sind das fast 250 Euro Unterschied im Jahr, mehr als die meisten Sparmaßnahmen im Haushalt bringen.</p>
+<p>Am 5. Dezember 2026 kostete Strom in der Grundversorgung im Schnitt 41,32 ct/kWh, im günstigsten Tarif 33,10 ct/kWh (3.500 kWh/Jahr, stromauskunft.de). Bei 3.500 kWh sind das fast 290 Euro Unterschied im Jahr, mehr als die meisten Sparmaßnahmen im Haushalt bringen.</p>
 <h3>Kündigungsfristen</h3>
 <p>Im Grundversorgungstarif kannst du mit zwei Wochen Frist kündigen. Bei Sonderverträgen steht die Frist im Vertrag.</p>
 <h3>Sonderkündigungsrecht</h3>
@@ -491,7 +491,7 @@ const $=s=>document.querySelector(s),fm=(n,d=0)=>n.toLocaleString('de-DE',{maxim
 const S={wp:800,base:250,price:35,cost:500,t:4,o:1};try{Object.assign(S,JSON.parse(localStorage.getItem('ww')||'{}'))}catch(e){}
 const cfg=[['wp','Leistung der Module','Wp',300,2000,10],['base','Grundverbrauch im Haushalt','W',50,1000,10],['price','Strompreis','ct/kWh',15,60,0.5],['cost','Anschaffung','€',100,3000,10]];
 const U={};cfg.forEach(c=>U[c[0]]=c[2]);
-const HINT={wp:['Steht auf dem Typenschild der Module oder im Produkttitel, z. B. „2 × 450 W“ = 900 Wp. Bis 960 Wp in die normale Steckdose, bis 2.000 Wp mit Einspeisesteckdose vom Elektriker.',[[800,'2 Module'],[900,'Standard-Set'],[1800,'4 Module (Elektriker)']]],base:['Was dauerhaft läuft: Kühlschrank, Router, Standby. Messbar nachts am Zähler. Typisch 150–300 W.',[[150,'Single'],[250,'Paar'],[400,'Familie']]],price:['Arbeitspreis auf deiner Stromrechnung, brutto. Grundversorgung im Schnitt 40,54 ct, günstigster Tarif 33,48 ct (15.11.2026).',[[31,'Günstig'],[35,'Durchschnitt'],[40,'Grundversorgung']]],cost:['Was das Set inklusive Halterung kostet. Komplettsets liegen meist zwischen 300 und 800 €.',[[350,'Einfach'],[550,'Mittel'],[900,'Mit Extras']]]};
+const HINT={wp:['Steht auf dem Typenschild der Module oder im Produkttitel, z. B. „2 × 450 W“ = 900 Wp. Bis 960 Wp in die normale Steckdose, bis 2.000 Wp mit Einspeisesteckdose vom Elektriker.',[[800,'2 Module'],[900,'Standard-Set'],[1800,'4 Module (Elektriker)']]],base:['Was dauerhaft läuft: Kühlschrank, Router, Standby. Messbar nachts am Zähler. Typisch 150–300 W.',[[150,'Single'],[250,'Paar'],[400,'Familie']]],price:['Arbeitspreis auf deiner Stromrechnung, brutto. Grundversorgung im Schnitt 41,32 ct, günstigster Tarif 33,10 ct (05.12.2026).',[[31,'Günstig'],[35,'Durchschnitt'],[40,'Grundversorgung']]],cost:['Was das Set inklusive Halterung kostet. Komplettsets liegen meist zwischen 300 und 800 €.',[[350,'Einfach'],[550,'Mittel'],[900,'Mit Extras']]]};
 $('#ctl').innerHTML=cfg.map(([k,l,u,a,b,s])=>`<div class="cq"><div class="ql"><label for="r${k}">${l}</label><span class="vbox"><input class="vin${k=='cost'||k=='wp'?' wide':''}" id="o${k}" type="text" inputmode="decimal" autocomplete="off" min="${a}" max="${b}" step="${s}" aria-label="${l} in ${u}, Zahl eingeben"><span class="vu">${u}</span></span></div><div class="chips" data-k="${k}">${HINT[k][1].map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div><input type="range" id="r${k}" min="${a}" max="${b}" step="${s}" value="${S[k]}"><p class="chint">${HINT[k][0]}</p></div>`).join('')+`<label>Ausrichtung<select id="ori"><option value="1">Süd, geneigt (ideal)</option><option value="0.8">Ost oder West, geneigt</option><option value="0.72">Süd, senkrecht am Geländer</option><option value="0.6">Ost oder West, senkrecht</option><option value="0.45">Nord oder stark verschattet</option></select></label>`;$('#ori').value=S.o;
 const raw=h=>h<6||h>20?0:Math.pow(Math.sin(Math.PI*(h-6)/14),1.5);
 const con=h=>S.base*(.7+.5*Math.exp(-Math.pow((h-7.5)/1.5,2))+.9*Math.exp(-Math.pow((h-19)/2,2)));
