@@ -26,6 +26,7 @@ def amz(q):
 
 # tink (Awin 13686, zugelassen 23.11.2026): Produktseiten, am 23.11.2026 über die Suche von tink.de geprüft.
 # 25.11.2026: hue-white und fritz-thermo entfernt (Link-Wächter: tink-Seiten 404).
+# 06.12.2026: sonos-ray entfernt (Link-Wächter: tink-Seite 404).
 TINK = {
     'tado-x': 'tado-smartes-heizkoerper-thermostat-x-zusatzprodukt',
     'nuki-pro': 'nuki-smart-lock-pro-5-gen',
@@ -37,7 +38,6 @@ TINK = {
     'echo-dot': 'amazon-echo-dot-5th-gen-smart-lautsprecher-mit-alexa',
     'fire-tv': 'amazon-fire-tv-stick-4k-plus-2025-release',
     'hmip-rauch': 'homematic-ip-rauchwarnmelder-mit-q-label',
-    'sonos-ray': 'sonos-ray',
     'sonos-beam': 'sonos-beam-gen-2-smarte-tv-soundbar',
     'sonos-arc': 'sonos-arc-ultra-premium-soundbar-mit-dolby-atm',
 }
