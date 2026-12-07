@@ -1,19 +1,17 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 596,
- "unklar": 120,
+ "geprueft": 604,
+ "unklar": 122,
  "tot": [
   {
-   "url": "https://www.awin1.com/cread.php?awinmid=13686&awinaffid=3156925&ued=https%3A%2F%2Fwww.tink.de%2Fp%2Fsonos-ray",
-   "grund": "Seite nicht gefunden (404)",
+   "url": "https://sonnenkraft-bamberg.de/aktuelles/2026-kw46/",
+   "grund": "Adresse existiert nicht",
    "seiten": [
-    "strom-daheim.de/multimedia.html"
+    "strom-daheim.de/pv-anlage.html"
    ],
-   "seit": "2026-12-06"
+   "seit": "2026-12-07"
   }
  ],
- "verdacht": [
-  "https://sonnenkraft-bamberg.de/aktuelles/2026-kw46/"
- ],
- "stand": "2026-12-06"
+ "verdacht": [],
+ "stand": "2026-12-07"
 }
