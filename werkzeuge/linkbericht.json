@@ -1,17 +1,10 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 604,
+ "geprueft": 603,
  "unklar": 122,
- "tot": [
-  {
-   "url": "https://sonnenkraft-bamberg.de/aktuelles/2026-kw46/",
-   "grund": "Adresse existiert nicht",
-   "seiten": [
-    "strom-daheim.de/pv-anlage.html"
-   ],
-   "seit": "2026-12-07"
-  }
+ "tot": [],
+ "verdacht": [
+  "https://www.heimwerker.de/industrial-style-wohnung/"
  ],
- "verdacht": [],
- "stand": "2026-12-07"
+ "stand": "2026-12-08"
 }
