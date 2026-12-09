@@ -432,3 +432,49 @@ document.addEventListener('click',function(ev){var w=ev.target.closest&&ev.targe
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){g.classList.add('rb-on')},250)}},{threshold:.35});io.observe(g)}else g.classList.add('rb-on');
   });
 })();
+
+/* Kapitel im Kopf (Design-Agent 09.12.2026): Auf Ratgebern mit mindestens drei Abschnitten (section/div/article mit id und h2,
+   dieselbe Regel wie 'Auf dieser Seite') zeigt die Kopfzeile beim Lesen das aktuelle Kapitel ('3/7 Titel'). Antippen öffnet die
+   Kapitelliste mit Lesezeit, erledigte Kapitel haben einen Haken. Nicht auf der Startseite. Aus bei 'Bewegung reduzieren' ohne Gleiten. */
+(function(){
+  var d=document,C={head:'#sh',inner:'.sh-in',logo:'.sh-logo',right:'#th',bp:820,home:/^\/(index\.html)?$/},hd=d.querySelector(C.head),inn=hd&&hd.querySelector(C.inner),logo=hd&&hd.querySelector(C.logo);
+  if(!hd||!inn||!logo||d.documentElement.classList.contains('emb')||C.home.test(location.pathname))return;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,seen={},caps=[];
+  [].forEach.call(d.querySelectorAll('main [id]'),function(el){
+    if(!/^(SECTION|DIV|ARTICLE)$/.test(el.tagName)||/^s\d$/.test(el.id))return;
+    var h=el.querySelector('h2');if(!h||seen[h.textContent]||h.closest('[id]')!==el)return;
+    var t=h.textContent.replace(/\s+/g,' ').replace(/\.$/,'').trim();if(!t)return;seen[h.textContent]=1;caps.push({el:el,t:t});
+  });
+  if(caps.length<3)return;
+  var words=(d.querySelector('main').innerText||'').split(/\s+/).length,min=Math.max(1,Math.round(words/200));
+  var b=d.createElement('button');b.type='button';b.className='kap';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','kap-pop');
+  b.innerHTML='<span class="kap-n"></span><span class="kap-t"><span></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
+  var pop=d.createElement('div');pop.className='kap-pop';pop.id='kap-pop';pop.hidden=true;
+  var list='<p class="kap-h">'+caps.length+' Kapitel · ca. '+min+'&nbsp;Min. Lesezeit</p><ol>';
+  caps.forEach(function(c,i){list+='<li><a href="#'+c.el.id+'"><span class="kap-i">'+(i+1)+'</span><span>'+c.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></a></li>'});
+  pop.innerHTML=list+'</ol>';
+  inn.appendChild(b);inn.appendChild(pop);hd.classList.add('kap-ready');
+  var nEl=b.querySelector('.kap-n'),tEl=b.querySelector('.kap-t span'),as=[].slice.call(pop.querySelectorAll('a')),cur=-2,tick=0;
+  function place(){var mob=innerWidth<=C.bp,ir=inn.getBoundingClientRect(),lr=logo.getBoundingClientRect(),sv=logo.querySelector('svg'),
+      th=inn.querySelector(C.right),tr=th?th.getBoundingClientRect():{left:ir.right-120};
+    var l=(mob&&sv?sv.getBoundingClientRect().right+10:lr.right+18)-ir.left;
+    var r=Math.max(8,ir.right-tr.left+6);if(!mob)r=Math.max(r,ir.width-l-460);b.style.left=l+'px';b.style.right=r+'px';
+    pop.style.left=mob?'':(l+'px');pop.style.right=mob?'':'auto';pop.style.width=mob?'':'440px';hd.classList.toggle('kap-mob',mob)}
+  function set(i){if(i===cur)return;var was=cur;cur=i;hd.classList.toggle('kap-on',i>=0);if(i<0){close();return}
+    nEl.textContent=(i+1)+'/'+caps.length;tEl.textContent=caps[i].t;
+    if(!RM&&was>=0){tEl.classList.remove('kap-in','kap-up');void tEl.offsetWidth;tEl.classList.add(i>was?'kap-in':'kap-up')}
+    as.forEach(function(a,k){a.classList.toggle('done',k<i);if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  function upd(){tick=0;var y=innerHeight*.35,i=-1;for(var k=0;k<caps.length;k++){if(caps[k].el.getBoundingClientRect().top<=y)i=k;else break}
+    if(i>=0&&caps[0].el.getBoundingClientRect().top>innerHeight*.35)i=-1;set(i)}
+  function open(){pop.hidden=false;b.setAttribute('aria-expanded','true');var a=pop.querySelector('[aria-current]')||as[0];a.focus({preventScroll:true});
+    var r=a.getBoundingClientRect(),pr=pop.getBoundingClientRect();if(r.bottom>pr.bottom||r.top<pr.top)pop.scrollTop=a.offsetTop-pop.clientHeight/3}
+  function close(f){if(pop.hidden)return;pop.hidden=true;b.setAttribute('aria-expanded','false');if(f)b.focus()}
+  b.addEventListener('click',function(){pop.hidden?open():close()});
+  pop.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  d.addEventListener('click',function(e){if(!pop.hidden&&!e.target.closest('.kap,.kap-pop'))close()});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){close(true)}
+    if(!pop.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){var k=as.indexOf(d.activeElement);if(k<0)return;e.preventDefault();as[Math.max(0,Math.min(as.length-1,k+(e.key==='ArrowDown'?1:-1)))].focus()}});
+  addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
+  addEventListener('resize',function(){place();upd()});
+  place();upd();
+})();
