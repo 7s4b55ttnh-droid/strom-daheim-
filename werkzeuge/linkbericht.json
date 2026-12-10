@@ -1,19 +1,21 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 609,
- "unklar": 118,
+ "geprueft": 608,
+ "unklar": 123,
  "tot": [
   {
-   "url": "https://www.heimwerker.de/industrial-style-wohnung/",
+   "url": "https://www.heimwerker.de/teppich-material-groesse-waehlen/",
    "grund": "Seite nicht gefunden (404)",
    "seiten": [
-    "stil-daheim.de/stile.html"
+    "stil-daheim.de/teppich.html"
    ],
-   "seit": "2026-12-09"
+   "seit": "2026-12-10"
   }
  ],
  "verdacht": [
-  "https://www.heimwerker.de/teppich-material-groesse-waehlen/"
+  "https://www.awin1.com/cread.php?awinmid=41312&awinaffid=3156925&ued=https%3A%2F%2Fwww.inhofer.de%2Faktionen-events%2Fblack-november-weeks%2F",
+  "https://www.finanztip.de/daily/balkonkraftwerk-was-du-ab-4-metern-unbedingt-beachten-musst/",
+  "https://www.inhofer.de/aktionen-events/black-november-weeks/"
  ],
- "stand": "2026-12-09"
+ "stand": "2026-12-10"
 }
