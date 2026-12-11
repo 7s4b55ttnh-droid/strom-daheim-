@@ -61,6 +61,7 @@ GRID = [('/#rechner-sektion', '☀️', 'Lohnt sich ein Balkonkraftwerk?', 'Rech
         ('/pc-stromverbrauch.html', '💻', 'PC und Laptop', 'Stromkosten-Rechner, Spartipps', 'pc-stromverbrauch'),
         ('/kaffeemaschine.html', '☕', 'Kaffeemaschine', 'Stromkosten-Rechner, Warmhalten', 'kaffeemaschine'),
         ('/altgeraete-entsorgen.html', '♻️', 'Elektroschrott entsorgen', 'Rücknahme, Checkliste, Zweitgerät-Rechner', 'altgeraete-entsorgen'),
+        ('/heissluftfritteuse.html', '🍟', 'Heißluftfritteuse', 'Airfryer oder Backofen, Spar-Rechner', 'heissluftfritteuse'),
         ('/stromrechnung.html', '🧾', 'Stromrechnung prüfen', 'Nachrechnen, Fristen, Widerspruch', 'stromrechnung'),
         ('/strompreise-2027.html', '📆', 'Strompreise 2027', 'Erhöhung zum 1. Januar, Fristen, Rechner', 'strompreise-2027'),
         ('/stromsteuer-2027.html', '🧾', 'Stromsteuer 2027', 'Senkung auf 0,1 Cent, Ersparnis-Rechner', 'stromsteuer-2027'),
