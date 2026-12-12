@@ -1,17 +1,11 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
  "geprueft": 624,
- "unklar": 135,
- "tot": [
-  {
-   "url": "https://www.finanztip.de/daily/balkonkraftwerk-was-du-ab-4-metern-unbedingt-beachten-musst/",
-   "grund": "Seite nicht gefunden (410)",
-   "seiten": [
-    "strom-daheim.de/anleitung-balkonkraftwerk.html"
-   ],
-   "seit": "2026-12-11"
-  }
+ "unklar": 127,
+ "tot": [],
+ "verdacht": [
+  "https://www.awin1.com/cread.php?awinmid=41312&awinaffid=3156925&ued=https%3A%2F%2Fwww.inhofer.de%2Faktionen-events%2Fblack-november-weeks%2F",
+  "https://www.inhofer.de/aktionen-events/black-november-weeks/"
  ],
- "verdacht": [],
- "stand": "2026-12-11"
+ "stand": "2026-12-12"
 }
