@@ -1,11 +1,8 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
  "geprueft": 624,
- "unklar": 127,
+ "unklar": 132,
  "tot": [],
- "verdacht": [
-  "https://www.awin1.com/cread.php?awinmid=41312&awinaffid=3156925&ued=https%3A%2F%2Fwww.inhofer.de%2Faktionen-events%2Fblack-november-weeks%2F",
-  "https://www.inhofer.de/aktionen-events/black-november-weeks/"
- ],
- "stand": "2026-12-12"
+ "verdacht": [],
+ "stand": "2026-12-13"
 }
