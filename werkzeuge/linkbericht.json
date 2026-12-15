@@ -1,10 +1,17 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 640,
- "unklar": 134,
- "tot": [],
- "verdacht": [
-  "https://de.mycs.com/blog/?p=24238"
+ "geprueft": 643,
+ "unklar": 136,
+ "tot": [
+  {
+   "url": "https://de.mycs.com/blog/?p=24238",
+   "grund": "Adresse existiert nicht",
+   "seiten": [
+    "stil-daheim.de/regal.html"
+   ],
+   "seit": "2026-12-15"
+  }
  ],
- "stand": "2026-12-14"
+ "verdacht": [],
+ "stand": "2026-12-15"
 }
