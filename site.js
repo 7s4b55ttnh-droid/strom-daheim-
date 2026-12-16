@@ -451,7 +451,7 @@ document.addEventListener('click',function(ev){var w=ev.target.closest&&ev.targe
   b.innerHTML='<span class="kap-n"></span><span class="kap-t"><span></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
   var pop=d.createElement('div');pop.className='kap-pop';pop.id='kap-pop';pop.hidden=true;
   var list='<p class="kap-h">'+caps.length+' Kapitel · ca. '+min+'&nbsp;Min. Lesezeit</p><ol>';
-  caps.forEach(function(c,i){list+='<li><a href="#'+c.el.id+'"><span class="kap-i">'+(i+1)+'</span><span>'+c.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></a></li>'});
+  caps.forEach(function(c,i){list+='<li><a href="#'+c.el.id+'"><span class="kap-i">'+(i+1)+'</span><span>'+c.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(c.el.querySelector('.calc')?' <em>Rechner</em>':'')+'</span></a></li>'});
   pop.innerHTML=list+'</ol>';
   inn.appendChild(b);inn.appendChild(pop);hd.classList.add('kap-ready');
   var nEl=b.querySelector('.kap-n'),tEl=b.querySelector('.kap-t span'),as=[].slice.call(pop.querySelectorAll('a')),cur=-2,tick=0;
@@ -477,4 +477,37 @@ document.addEventListener('click',function(ev){var w=ev.target.closest&&ev.targe
   addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
   addEventListener('resize',function(){place();upd()});
   place();upd();
+})();
+
+/* Live-Ergebnis (Design-Agent 16.12.2026): Am Handy liegt das Ergebnis eines Rechners meist unterhalb des Bildschirms. Solange man
+   in .calc Werte eingibt und die Ergebnis-Karte (.res > .hi) noch darunter liegt, steht ihr Wert in einer Leiste am unteren Rand und
+   ändert sich mit. Antippen springt zum Ergebnis. Nur bis 900 px Breite (darüber steht das Ergebnis daneben), nicht im Einbett-Modus. */
+(function(){
+  var d=document,root=d.documentElement;if(root.classList.contains('emb')||!window.MutationObserver||d.querySelector('[id$="-mini"]'))return; /* Planer mit eigener Leiste */
+  var P=[].map.call(d.querySelectorAll('main .calc'),function(c){var h=c.querySelector('.res>.hi');return h&&h.querySelector('b')&&{c:c,h:h,b:h.querySelector('b'),s:h.querySelector('span')}}).filter(Boolean);
+  if(!P.length)return;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=null,tick=0,last='',bar=d.createElement('button');
+  bar.type='button';bar.className='lvb';bar.innerHTML='<span class="lvb-v"></span><span class="lvb-l"></span><span class="lvb-g">Ergebnis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>';
+  d.body.appendChild(bar);var V=bar.children[0],L=bar.children[1];
+  function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function fill(){if(!cur)return;var v=txt(cur.b);
+    if(v!==last){V.textContent=v;if(last&&!RM&&V.animate){bar.classList.remove('puls');void bar.offsetWidth;bar.classList.add('puls')}last=v}
+    L.textContent=txt(cur.s);bar.classList.toggle('neg',cur.h.classList.contains('neg'));bar.classList.toggle('lang',v.length>12)}
+  function upd(){tick=0;var vh=innerHeight,f=null;
+    if(innerWidth<=900)for(var i=0;i<P.length;i++){var p=P[i],h=p.h.getBoundingClientRect();
+      if(!h.height||!txt(p.b)||/^[–-]$/.test(txt(p.b)))continue;
+      if(p.c.getBoundingClientRect().top<vh*.55&&h.top>vh-70){f=p;break}}
+    if(f&&f!==cur){cur=f;last='';fill()}else if(f)fill();
+    bar.classList.toggle('on',!!f);root.classList.toggle('lvb-on',!!f)}
+  function ask(){if(!tick)tick=requestAnimationFrame(upd)}
+  bar.addEventListener('click',function(){if(!cur)return;var o=cur.c.querySelector('.out')||cur.h;
+    if(d.activeElement&&d.activeElement.blur)d.activeElement.blur();
+    var t=cur.h.getBoundingClientRect().bottom-innerHeight+90,a=o.getBoundingClientRect().top-80;
+    scrollBy({top:Math.max(a,Math.min(t,cur.h.getBoundingClientRect().top-80)),behavior:RM?'auto':'smooth'});
+    cur.h.tabIndex=-1;cur.h.focus({preventScroll:true})});
+  var mo=new MutationObserver(ask);P.forEach(function(p){mo.observe(p.h.parentNode,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class','hidden']})});
+  /* Bildschirmtastatur: Leiste bleibt darüber sichtbar */
+  var vv=window.visualViewport;function kb(){var k=Math.max(0,innerHeight-vv.height-vv.offsetTop);bar.style.setProperty('--kb',(vv.scale>1.05||k<80?0:k)+'px')}
+  if(vv){vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);upd();
 })();
