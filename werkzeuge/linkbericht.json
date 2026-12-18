@@ -1,17 +1,10 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 680,
- "unklar": 154,
- "tot": [
-  {
-   "url": "https://de.mycs.com/blog/das-perfekte-buecherregal/",
-   "grund": "Adresse existiert nicht",
-   "seiten": [
-    "stil-daheim.de/regal.html"
-   ],
-   "seit": "2026-12-17"
-  }
+ "geprueft": 706,
+ "unklar": 159,
+ "tot": [],
+ "verdacht": [
+  "https://www.umweltbundesamt.de/sites/default/files/medien/374/dokumente/mitteilung_dezentral_tw_erwaermung.pdf"
  ],
- "verdacht": [],
- "stand": "2026-12-17"
+ "stand": "2026-12-18"
 }
