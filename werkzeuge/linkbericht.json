@@ -1,10 +1,17 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 706,
- "unklar": 159,
- "tot": [],
- "verdacht": [
-  "https://www.umweltbundesamt.de/sites/default/files/medien/374/dokumente/mitteilung_dezentral_tw_erwaermung.pdf"
+ "geprueft": 717,
+ "unklar": 156,
+ "tot": [
+  {
+   "url": "https://www.umweltbundesamt.de/sites/default/files/medien/374/dokumente/mitteilung_dezentral_tw_erwaermung.pdf",
+   "grund": "Seite nicht gefunden (404)",
+   "seiten": [
+    "strom-daheim.de/untertischboiler.html"
+   ],
+   "seit": "2026-12-19"
+  }
  ],
- "stand": "2026-12-18"
+ "verdacht": [],
+ "stand": "2026-12-19"
 }
