@@ -65,6 +65,7 @@ GRID = [('/#rechner-sektion', '☀️', 'Lohnt sich ein Balkonkraftwerk?', 'Rech
         ('/heissluftfritteuse.html', '🍟', 'Heißluftfritteuse', 'Airfryer oder Backofen, Spar-Rechner', 'heissluftfritteuse'),
         ('/gefriertruhe.html', '🧊', 'Gefriertruhe in der Garage', 'Winter, Klimaklasse, Tausch-Rechner', 'gefriertruhe'),
         ('/badheizkoerper.html', '🛁', 'Elektrischer Badheizkörper', 'Kosten-Rechner, Watt, Schutzbereiche', 'badheizkoerper'),
+        ('/strom-ummelden.html', '📦', 'Strom ummelden beim Umzug', 'Fristen-Planer, Checkliste, Kündigung', 'strom-ummelden'),
         ('/stromrechnung.html', '🧾', 'Stromrechnung prüfen', 'Nachrechnen, Fristen, Widerspruch', 'stromrechnung'),
         ('/strompreise-2027.html', '📆', 'Strompreise 2027', 'Erhöhung zum 1. Januar, Fristen, Rechner', 'strompreise-2027'),
         ('/stromsteuer-2027.html', '🧾', 'Stromsteuer 2027', 'Senkung auf 0,1 Cent, Ersparnis-Rechner', 'stromsteuer-2027'),
