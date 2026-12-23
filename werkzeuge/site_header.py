@@ -34,6 +34,7 @@ GRID = [('/#rechner-sektion', '☀️', 'Lohnt sich ein Balkonkraftwerk?', 'Rech
         ('/strompreis-archiv.html', '🗂️', 'Strompreis-Archiv', 'Börsenpreise Monat für Monat', 'strompreis-archiv'),
         ('/waermepumpe.html', '♨️', 'Wärmepumpe', 'Kosten, Förderung, Altbau', 'waermepumpe'),
         ('/solar-laden.html', '🌞', 'E-Auto mit Solarstrom laden', 'Überschussladen und Rechner', 'solar-laden'),
+        ('/e-auto-winter.html', '❄️', 'E-Auto im Winter', 'Reichweite, Mehrkosten-Rechner, Tipps', 'e-auto-winter'),
         ('/pv-anlage.html', '🏠', 'Solaranlage aufs Dach', 'Kosten, Ertrag, EEG-Reform', 'pv-anlage'),
         ('/solar-rechner.html', '🧮', 'Solar-Rechner fürs Dach', 'Ertrag, Speicher, E-Auto, Wärmepumpe', 'solar-rechner'),
         ('/energielabel.html', '🏷️', 'Energielabel und sparsame Geräte', 'Label lesen, Tausch-Rechner', 'energielabel'),
