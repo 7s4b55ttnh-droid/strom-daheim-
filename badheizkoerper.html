@@ -284,10 +284,26 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
 <section class="band" id="sicherheit"><div class="wrap">
 <div class="head"><span class="eyebrow">Sicherheit</span><h2>Wo er im Bad hängen darf.</h2><p class="lede">Strom und Wasser liegen hier nah beieinander. Darum teilt die Norm DIN VDE 0100-701 das Bad in Schutzbereiche ein.</p></div>
 <div class="grid3">
-  <div class="card opt"><b class="t">Bereich 0 und 1</b><span class="kw">tabu</span><span class="sub">in Wanne und Dusche, darüber bis 2,25&nbsp;m</span><p>Hier hat ein elektrischer Heizkörper mit normaler Netzspannung nichts zu suchen.</p></div>
-  <div class="card opt"><b class="t">Bereich 2</b><span class="kw">60 cm</span><span class="sub">rund um Wanne oder Dusche</span><p>Steckdosen und Schalter sind verboten. Ob ein Gerät hier hängen darf, steht in der Anleitung, mindestens nötig ist Spritzwasserschutz IPX4.</p></div>
-  <div class="card opt"><b class="t">Außerhalb</b><span class="kw">30 mA</span><span class="sub">Fehlerstromschutzschalter, kurz FI</span><p>Steckdosen sind erlaubt, wenn ein FI mit höchstens 30 Milliampere sie absichert.</p></div>
+  <div class="card opt" data-z="a"><b class="t">Bereich 0 und 1</b><span class="kw">tabu</span><span class="sub">in Wanne und Dusche, darüber bis 2,25&nbsp;m</span><p>Hier hat ein elektrischer Heizkörper mit normaler Netzspannung nichts zu suchen.</p></div>
+  <div class="card opt" data-z="b"><b class="t">Bereich 2</b><span class="kw">60 cm</span><span class="sub">rund um Wanne oder Dusche</span><p>Steckdosen und Schalter sind verboten. Ob ein Gerät hier hängen darf, steht in der Anleitung, mindestens nötig ist Spritzwasserschutz IPX4.</p></div>
+  <div class="card opt" data-z="c"><b class="t">Außerhalb</b><span class="kw">30 mA</span><span class="sub">Fehlerstromschutzschalter, kurz FI</span><p>Steckdosen sind erlaubt, wenn ein FI mit höchstens 30 Milliampere sie absichert.</p></div>
 </div>
+<figure class="zonen" data-zonen>
+<svg viewBox="0 0 560 360" role="img" aria-labelledby="zon-t"><title id="zon-t">Schema der Schutzbereiche: Badewanne von vorn. Bereich 0 in der Wanne, Bereich 1 darüber bis 2,25 Meter Höhe, Bereich 2 daneben 60 Zentimeter breit, rechts davon außerhalb mit einem Handtuchheizkörper an der Wand.</title>
+<defs><pattern id="zon-h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" class="zh"/></pattern></defs>
+<g class="z" data-z="c"><rect x="317" y="40" width="219" height="295" class="zf"/><rect x="64" y="40" width="253" height="47.5" class="zf"/><text x="426" y="74" class="zl">außerhalb</text>
+<g class="rad" aria-hidden="true"><rect x="402" y="150" width="7" height="122" rx="3"/><rect x="451" y="150" width="7" height="122" rx="3"/><path d="M409 162h42M409 180h42M409 198h42M409 216h42M409 234h42M409 252h42"/></g></g>
+<g class="z" data-z="b"><rect x="251" y="87.5" width="66" height="247.5" class="zf"/><text x="284" y="214" class="zl">2</text></g>
+<g class="z" data-z="a"><rect x="64" y="87.5" width="187" height="181.5" class="zf"/><rect x="64" y="87.5" width="187" height="181.5" fill="url(#zon-h)"/><text x="157" y="190" class="zl">1</text>
+<path d="M72 269h171v34a32 32 0 0 1-32 32H104a32 32 0 0 1-32-32z" class="zf z0"/><text x="157" y="311" class="zl">0</text></g>
+<path d="M64 30v305h472V30" class="wall"/><path d="M64 87.5h253" class="lim"/>
+<path d="M66 269h189" class="tub"/><path d="M72 269v34a32 32 0 0 0 32 32h107a32 32 0 0 0 32-32v-34" class="tub"/>
+<g class="dim"><path d="M36 335V87.5M30 335h12M30 87.5h12"/><path d="M251 62h66M251 56v12M317 56v12"/></g>
+<text x="28" y="211" class="dt" transform="rotate(-90 28 211)">2,25 m</text><text x="284" y="51" class="dt">60 cm</text>
+</svg>
+<div class="zon-k" role="group" aria-label="Bereich hervorheben"><button type="button" data-z="a" aria-pressed="false"><i></i>Bereich 0 und 1</button><button type="button" data-z="b" aria-pressed="false"><i></i>Bereich 2</button><button type="button" data-z="c" aria-pressed="false"><i></i>Außerhalb</button></div>
+<figcaption>Schema einer Badewanne von vorn, Maße wie in den Karten oben. Tippe einen Bereich an.</figcaption>
+</figure>
 <div class="note" style="margin-top:22px"><span class="ic" aria-hidden="true">⚠️</span><div><b>Anschluss nur durch den Fachbetrieb</b><p>Festanschluss, neue Steckdose und die Prüfung der Schutzbereiche gehören in die Hände eines Elektrofachbetriebs. Bei bodengleichen Duschen ohne feste Abtrennung gelten eigene Maße. Verlängerungskabel und Mehrfachsteckdosen haben im Bad nichts verloren.</p></div></div>
 </div></section>
 

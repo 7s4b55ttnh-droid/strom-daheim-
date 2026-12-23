@@ -511,3 +511,22 @@ document.addEventListener('click',function(ev){var w=ev.target.closest&&ev.targe
   if(vv){vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);upd();
 })();
+
+/* Schutzbereiche-Schema (Design-Agent 23.12.2026): figure[data-zonen] hebt einen Bereich hervor, wenn man seinen Knopf, den Bereich
+   in der Zeichnung oder die passende Karte (.card.opt[data-z] im selben Abschnitt) antippt; nochmal antippen hebt es auf.
+   Beim ersten Erscheinen bauen sich die Bereiche nacheinander auf (nicht bei 'Bewegung reduzieren'). */
+(function(){
+  document.querySelectorAll('figure[data-zonen]').forEach(function(f){
+    var sec=f.closest('section')||document,B=f.querySelectorAll('.zon-k button'),C=sec.querySelectorAll('.card.opt[data-z]'),Z=f.querySelectorAll('.z'),cur='';
+    function set(z){cur=(z===cur)?'':z;f.classList.toggle('sel',!!cur);
+      Z.forEach(function(g){g.classList.toggle('on',g.getAttribute('data-z')===cur)});
+      B.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-z')===cur))});
+      C.forEach(function(c){c.classList.toggle('zon-on',c.getAttribute('data-z')===cur)})}
+    B.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-z'))})});
+    Z.forEach(function(g){g.style.cursor='pointer';g.addEventListener('click',function(){set(g.getAttribute('data-z'))})});
+    C.forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;set(c.getAttribute('data-z'))})});
+    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var r=f.getBoundingClientRect();if(r.top<innerHeight)return;
+    f.classList.add('auf');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();requestAnimationFrame(function(){f.classList.add('los')});
+      setTimeout(function(){f.classList.remove('auf','los')},1600)}},{threshold:.35});io.observe(f)})
+})();
