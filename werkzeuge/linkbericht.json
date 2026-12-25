@@ -1,8 +1,10 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 728,
- "unklar": 172,
+ "geprueft": 782,
+ "unklar": 176,
  "tot": [],
- "verdacht": [],
- "stand": "2026-12-20"
+ "verdacht": [
+  "https://wohnglueck.de/artikel/raumtrenner-tipps-25227"
+ ],
+ "stand": "2026-12-25"
 }
