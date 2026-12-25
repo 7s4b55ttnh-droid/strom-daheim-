@@ -51,6 +51,7 @@ GRID = [('/#rechner-sektion', '☀️', 'Lohnt sich ein Balkonkraftwerk?', 'Rech
         ('/waschmaschine.html', '🫧', 'Waschmaschine sparsam nutzen', '40 statt 60 Grad, Spar-Rechner', 'waschmaschine'),
         ('/durchlauferhitzer.html', '🚿', 'Durchlauferhitzer', 'Duschkosten-Rechner, Sparkopf', 'durchlauferhitzer'),
         ('/untertischboiler.html', '🚰', 'Untertischboiler', 'Kosten-Rechner, Armatur, Alternativen', 'untertischboiler'),
+        ('/sauna.html', '🧖', 'Sauna zuhause', 'Kosten-Rechner, Infrarot, Starkstrom', 'sauna'),
         ('/zaehlerstand.html', '🔢', 'Zählerstand ablesen', 'Kennzahlen, Abschlag-Rechner', 'zaehlerstand'),
         ('/led-lampen.html', '💡', 'LED-Lampen', 'Lumen statt Watt, Spar-Rechner', 'led-lampen'),
         ('/luftentfeuchter.html', '💧', 'Luftentfeuchter', 'Stromkosten, Bauart, Größe', 'luftentfeuchter'),
