@@ -1,10 +1,17 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 782,
- "unklar": 176,
- "tot": [],
- "verdacht": [
-  "https://wohnglueck.de/artikel/raumtrenner-tipps-25227"
+ "geprueft": 786,
+ "unklar": 165,
+ "tot": [
+  {
+   "url": "https://wohnglueck.de/artikel/raumtrenner-tipps-25227",
+   "grund": "Seite nicht gefunden (410)",
+   "seiten": [
+    "stil-daheim.de/raumteiler.html"
+   ],
+   "seit": "2026-12-26"
+  }
  ],
- "stand": "2026-12-25"
+ "verdacht": [],
+ "stand": "2026-12-26"
 }
