@@ -530,3 +530,17 @@ document.addEventListener('click',function(ev){var w=ev.target.closest&&ev.targe
     f.classList.add('auf');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();requestAnimationFrame(function(){f.classList.add('los')});
       setTimeout(function(){f.classList.remove('auf','los')},1600)}},{threshold:.35});io.observe(f)})
 })();
+
+/* Tabellen-Karten überall (Design-Agent 30.12.2026): Jede Tabelle .tbl mit <thead>, die noch nicht von Hand als .cards gebaut ist,
+   wird am Handy (bis 700 px) zur Karten-Liste: erste Spalte = Titel, weitere Spalten mit Etikett aus der Spaltenüberschrift (data-l).
+   Vorher liefen 3- und 4-spaltige Tabellen auf 24 Seiten rechts aus dem Bild und mussten seitlich gewischt werden. Am Rechner bleibt die Tabelle. */
+(function(){
+  var d=document,T=[].slice.call(d.querySelectorAll('.tbl:not(.cards)')).filter(function(t){return t.querySelector('thead th')&&t.querySelector('tbody tr')});
+  if(!T.length)return;
+  T.forEach(function(t){var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.replace(/\s+/g,' ').trim()});
+    t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i>0&&hs[i]&&!c.hasAttribute('data-l'))c.setAttribute('data-l',hs[i])})});
+    t.classList.add('tc-auto')});
+  var mq=matchMedia('(max-width:700px)');
+  function set(){T.forEach(function(t){t.classList.toggle('cards',mq.matches)})}
+  set();if(mq.addEventListener)mq.addEventListener('change',set);else if(mq.addListener)mq.addListener(set);
+})();

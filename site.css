@@ -481,3 +481,16 @@ main .help summary{gap:2px}
 .zonen.auf.los [data-z=a]{transition-delay:.05s}.zonen.auf.los [data-z=b]{transition-delay:.3s}.zonen.auf.los [data-z=c]{transition-delay:.55s}
 @media(max-width:640px){.zonen{padding:14px 10px}.zonen .zl{font-size:30px}.zonen [data-z=c] .zl{font-size:24px}.zonen .dt{font-size:20px}.zon-k button{padding:0 13px;font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){.zonen .z,.zonen.auf.los .z{transition:none}}
+
+/* Tabellen-Karten überall (Design-Agent 30.12.2026, site.js setzt .tc-auto und am Handy .cards) */
+@media(max-width:700px){
+.tbl.tc-auto.cards td{white-space:normal!important;min-width:0!important;text-align:left!important}
+.tbl.tc-auto.cards td:first-child{font-weight:700;font-size:1.06rem;line-height:1.3;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.tbl.tc-auto.cards td:first-child b{display:block;font-size:inherit;margin-bottom:2px}
+.tbl.tc-auto.cards td:first-child:has(b){font-weight:400;font-size:.9rem;color:var(--mut)}
+.tbl.tc-auto.cards td:first-child:has(b) b{color:var(--ink);font-size:1.06rem;font-weight:700}
+.tbl.tc-auto.cards td[data-l]{grid-template-columns:minmax(100px,38%) 1fr}
+.tbl.tc-auto.cards td[data-l]:nth-child(2){color:var(--ink);font-weight:600}
+.tbl.tc-auto.cards td:last-child{padding-top:5px}
+.tbl.tc-auto.cards tr{padding:16px 18px 12px}
+}
