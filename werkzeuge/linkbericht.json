@@ -1,8 +1,10 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 787,
- "unklar": 162,
+ "geprueft": 825,
+ "unklar": 184,
  "tot": [],
- "verdacht": [],
- "stand": "2026-12-27"
+ "verdacht": [
+  "https://wohnglueck.de/artikel/kerzen-sicherer-umgang-tipps-48490"
+ ],
+ "stand": "2026-12-31"
 }
