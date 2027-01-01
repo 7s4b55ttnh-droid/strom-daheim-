@@ -8,7 +8,7 @@ let bad = 0; const ok = (c, t) => { console.log((c ? 'ok ' : 'FEHLER ') + t); if
   await p.goto(U); await p.waitForFunction(() => document.getElementById('sr-pv').textContent.includes('kWh'), null, { timeout: 10000 });
   const r = await p.evaluate(async () => {
     const data = BKW.decode(await (await fetch('/assets/pv/34.json')).json());
-    const base = { plz: '', kwp: 8, dir: 0, tilt: 35, shade: 0, kwh: 3500, pres: 1, ev: 0, km: 12000, vb: 18, em: 0, wp: 0, wpk: 4000, bat: 0, ct: 37, fit: 7.7, cost: null };
+    const base = { plz: '', kwp: 8, dir: 0, tilt: 35, shade: 0, kwh: 3500, pres: 1, ev: 0, km: 12000, vb: 18, em: 0, wp: 0, wpk: 4000, bat: 0, ct: 37, fit: 7, cost: null };
     const R = s => { const x = SR.result(data, s, s.bat); return { pv: x.y.pv, self: x.y.self, feed: x.y.feed, load: x.y.load, saved: x.y.saved, clip: x.y.clip, cost: x.cost, nutzen: x.nutzen, pay: x.pay, aut: x.autark, share: x.share }; };
     const sum = a => { let s = 0; for (const v of a) s += v; return s / 1000; };
     const xe = SR.extra(data, { ...base, ev: 1 }), xw = SR.extra(data, { ...base, wp: 1 }), win = [0, 0];
@@ -19,7 +19,7 @@ let bad = 0; const ok = (c, t) => { console.log((c ? 'ok ' : 'FEHLER ') + t); if
   const near = (a, b, t) => Math.abs(a - b) <= t;
   ok(near(r.a.self + r.a.feed, r.a.pv, 0.5) && r.a.clip < r.a.pv * 0.005 && near(r.a.load, 3500, 3), 'Bilanz: selbst genutzt + eingespeist = Solarstrom, fast nichts abgeregelt, Verbrauch 3.500 kWh');
   ok(r.a.pv > 7000 && r.a.pv < 9500 && r.a.share > 0.12 && r.a.share < 0.3 && r.a.aut > 0.3 && r.a.aut < 0.5, '8 kWp in Kassel: ' + Math.round(r.a.pv) + ' kWh, ' + Math.round(r.a.share * 100) + ' % selbst genutzt, ' + Math.round(r.a.aut * 100) + ' % vom Dach');
-  ok(r.a.cost === 9600 && near(r.a.nutzen, r.a.saved * 0.37 + r.a.feed * 0.077, 0.01) && near(r.a.pay, r.a.cost / r.a.nutzen, 1e-9), 'Kosten 1.200 € je kWp, Nutzen und „bezahlt nach“ wie beschrieben');
+  ok(r.a.cost === 9600 && near(r.a.nutzen, r.a.saved * 0.37 + r.a.feed * 0.07, 0.01) && near(r.a.pay, r.a.cost / r.a.nutzen, 1e-9), 'Kosten 1.200 € je kWp, Nutzen und „bezahlt nach“ wie beschrieben');
   ok(r.ow.pv < r.a.pv && r.ow.pv > r.a.pv * 0.75, 'Ost + West liefert weniger als Süd (' + Math.round(r.ow.pv) + ' zu ' + Math.round(r.a.pv) + ' kWh)');
   ok(near(r.big.pv, r.a.pv * 2, 5) && r.big.share < r.a.share && r.big.aut > r.a.aut, 'doppelte Anlage: doppelter Ertrag, kleinerer Anteil selbst genutzt, mehr vom Dach');
   ok(r.bat.aut > r.a.aut + 0.2 && r.bat.cost === 9600 + 5000 && r.bat.feed < r.a.feed, '10 kWh Speicher: deutlich mehr vom Dach, 5.000 € mehr Kosten, weniger Einspeisung');

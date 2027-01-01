@@ -11,7 +11,7 @@
   var MO = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
   var P_KWP = 1200, P_BAT = 500;                 /* Euro je kWp und je kWh Speicher, wenn kein Angebot eingetragen ist */
   var WP_HEAT = 0.85, T_LIMIT = 15, T_NIGHT = 2; /* Wärmepumpe: Anteil Heizen, Heizgrenze in °C, Abzug für die Nacht vom Mittel der Tagstunden */
-  var DEF = { plz: '', kwp: 8, dir: 0, tilt: 35, shade: 0, kwh: 3500, pres: 1, ev: 0, km: 12000, vb: 18, em: 0, wp: 0, wpk: 4000, bat: 0, ct: 37, fit: 7.7, cost: null };
+  var DEF = { plz: '', kwp: 8, dir: 0, tilt: 35, shade: 0, kwh: 3500, pres: 1, ev: 0, km: 12000, vb: 18, em: 0, wp: 0, wpk: 4000, bat: 0, ct: 37, fit: 7, cost: null };
   var S = {}, k; for (k in DEF) S[k] = DEF[k];
   var cache = {}, data = null, reg = null, raf = 0, last = null;
 
