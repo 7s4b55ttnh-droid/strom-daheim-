@@ -1,17 +1,8 @@
 {
  "hinweis": "Vom Link-Wächter geschrieben (werkzeuge/linkcheck.py). tot = zweimal hintereinander nicht gefunden: bitte ersetzen oder entfernen. verdacht = heute zum ersten Mal nicht gefunden, noch abwarten.",
- "geprueft": 830,
- "unklar": 179,
- "tot": [
-  {
-   "url": "https://wohnglueck.de/artikel/kerzen-sicherer-umgang-tipps-48490",
-   "grund": "Seite nicht gefunden (410)",
-   "seiten": [
-    "stil-daheim.de/schlafzimmer.html"
-   ],
-   "seit": "2027-01-01"
-  }
- ],
+ "geprueft": 832,
+ "unklar": 180,
+ "tot": [],
  "verdacht": [],
- "stand": "2027-01-01"
+ "stand": "2027-01-02"
 }
